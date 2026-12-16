@@ -338,6 +338,20 @@ export const sideProjects: SideProject[] = [bankflow, uniTreg, duoPrime];
 /** Work projects, each with the company it was built at. */
 export const projects = [
   {
+    title: "RLLB Account Reporting",
+    company: "Best Vision Solutions & Services",
+    description:
+      "Stored procedures that report bank accounts to the Central Bank of Kosovo's national account register, covering the 2026 amendments, mass reporting and RLLB cases, each taken through UAT to production.",
+    tech: ["SQL Server", "T-SQL", "Stored procedures", "C#"],
+  },
+  {
+    title: "Credential Helper",
+    company: "Best Vision Solutions & Services",
+    description:
+      "Moved the server credentials of the RLLB applications out of plain-text configuration into Windows Credential Manager, encrypted with DPAPI and read as SecureString through the shared connection library.",
+    tech: [".NET", "DPAPI", "Windows Credential Manager"],
+  },
+  {
     title: "TIPS Payment Monitoring System",
     company: "ASEE by Asseco",
     description:

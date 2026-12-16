@@ -35,15 +35,15 @@ export const portfolio = {
     },
     {
       group: "Data",
-      items: ["SQL Server", "PostgreSQL", "MongoDB", "Entity Framework"],
+      items: ["SQL Server", "PostgreSQL", "PostGIS", "MongoDB", "Stored procedures", "Entity Framework"],
     },
     {
       group: "Security",
-      items: ["JWT authentication", "Role-based access", "Audit logging"],
+      items: ["JWT authentication", "Role-based access", "Audit logging", "DPAPI & Credential Manager"],
     },
     {
       group: "Domains",
-      items: ["ERP", "Business intelligence", "Point of sale", "Payments & banking", "ISO 20022 · SWIFT · SEPA"],
+      items: ["ERP", "Business intelligence", "Point of sale", "Payments & banking", "Regulatory reporting", "ISO 20022 · SWIFT · SEPA"],
     },
   ],
 
@@ -51,7 +51,7 @@ export const portfolio = {
   learning: {
     topic: "Cloud deployment",
     intro:
-      "This is new to me, so I'm learning it hands-on with my own projects — the goal is to deploy BankFlow and this portfolio myself.",
+      "This is new to me, so I'm learning it hands-on with my own projects. DUO PRIME already runs in production with Docker Compose and Caddy; next is deploying BankFlow and this portfolio myself.",
     items: [
       { name: "Docker", detail: "Packaging each BankFlow service into a container image." },
       { name: "Docker Compose", detail: "Starting the services and both databases together with one command." },
@@ -68,10 +68,12 @@ export const portfolio = {
       period: "May 2026 — Present",
       current: true,
       points: [
-        "Developing ISO 20022-compliant payment system components.",
-        "Developing and enhancing RTGS, ACH and TIPS Instant Payment functionality.",
-        "Supporting testing and validation of payment processing workflows.",
-        "Collaborating with cross-functional teams on payment modernization initiatives.",
+        "Develop and maintain applications and databases across the BEST core banking platform, e-banking and supporting services for client banks.",
+        "Own the database side of the integration with RLLB, the Central Bank of Kosovo's national bank account register: analysed every point of the 2026 amendments and built the stored procedure that reports accounts in the new format, taken through UAT to production.",
+        "Built a separate stored procedure for mass reporting of accounts to RLLB, and the stored procedures for RLLB Cases, testing every change for its impact on existing functionality.",
+        "Reworked the Credential Helper used by the RLLB applications so server credentials are never in plain text: stored in Windows Credential Manager, encrypted with DPAPI and read as SecureString.",
+        "Analysed the KIPS upgrade of Kosovo's national payment system (ACH and RTGS ISO 20022 formats, TIPS interface, participant connectivity and alerts) and its impact on the core banking platform.",
+        "Test end-to-end workflows with banks before go-live, give technical support to client banks and analyse failures reported from production.",
       ],
     },
     {
@@ -81,10 +83,11 @@ export const portfolio = {
       current: false,
       points: [
         "Developed a real-time TIPS payment monitoring system for Kosovo's instant payments, forwarding transactions within the mandatory 10-second window and generating ISO 20022 pacs.002, pacs.004 and pacs.009 messages.",
-        "Designed, developed and maintained banking applications including retail management, national payment systems, e-banking, mobile banking and card management.",
+        "Developed and extended national payment systems, e-banking, mobile banking, card management and retail banking products delivered to 5 banks in Kosovo.",
         "Optimized SQL queries and database procedures to reduce transaction times and improve throughput.",
         "Deployed integrated solutions across IIS-hosted APIs, Windows services and desktop applications for automated financial operations.",
         "Implemented audit logging for regulatory compliance and provided production support and root cause analysis.",
+        "Worked directly with banks as product specialist, turning their requirements into specifications the team could build.",
       ],
     },
     {
@@ -93,9 +96,10 @@ export const portfolio = {
       period: "Oct 2022 — Nov 2024",
       current: false,
       points: [
-        "Developed ERP, BI and POS solutions.",
-        "Built APIs and reporting systems.",
-        "Improved system performance and database efficiency.",
+        "Developed and maintained an ERP and POS suite used by 50+ business clients, from administration and inventory to point of sale.",
+        "Wrote SQL Server jobs and stored procedures that controlled pricing, stock levels and inventory movements.",
+        "Reduced latency by 25% in legacy ERP and POS systems by profiling and rewriting the queries on the hottest paths.",
+        "Built a business intelligence platform in React on ASP.NET Core that replaced a manual, day-late reporting cycle.",
       ],
     },
   ],

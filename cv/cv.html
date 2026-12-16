@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Blend Buzuku - CV</title>
+<!-- Source of public/Blend_Buzuku_CV.pdf. Rebuild with: node cv/build.mjs -->
+<style>
+  @page { size: A4; margin: 12mm 15mm 11mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Calibri, Carlito, "Segoe UI", sans-serif; font-size: 10pt; line-height: 1.24; color: #111; }
+  a { color: #2e5c99; text-decoration: none; }
+  h1 { margin: 0; font-size: 22pt; color: #1f3864; font-weight: 700; line-height: 1.1; }
+  .title { color: #595959; font-size: 11pt; margin-top: 3pt; }
+  .contact { margin-top: 1pt; }
+  header { border-bottom: 1px solid #8eaadb; padding-bottom: 6pt; margin-bottom: 9pt; }
+  h2 { margin: 9pt 0 4pt; padding-bottom: 2pt; border-bottom: 1px solid #8eaadb; font-size: 10.5pt; font-weight: 700; letter-spacing: .09em; color: #2e5c99; break-after: avoid; }
+  p { margin: 0 0 4pt; }
+  .skills p { margin: 0 0 2.5pt; padding-left: 5.2em; text-indent: -5.2em; }
+  .row { display: flex; justify-content: space-between; gap: 12pt; break-after: avoid; }
+  .row b { font-weight: 700; }
+  .row .r { color: #595959; white-space: nowrap; }
+  .sub { font-style: italic; color: #333; break-after: avoid; }
+  .entry { margin-bottom: 7pt; }
+  ul { margin: 2pt 0 0; padding-left: 13pt; }
+  li { margin: 0 0 2pt; padding-left: 2pt; break-inside: avoid; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Blend Buzuku</h1>
+  <div class="title">Software Engineer | Backend and Full-Stack | C# / .NET</div>
+  <div class="contact">Lipjan, Kosovo | +383 48 113 344 | blend.buzuku@outlook.com</div>
+  <div><a href="https://www.linkedin.com/in/blend-buzuku">linkedin.com/in/blend-buzuku</a> | <a href="https://github.com/blendbuzuku">github.com/blendbuzuku</a> | <a href="https://blendbuzuku-portofolio.vercel.app">blendbuzuku-portofolio.vercel.app</a></div>
+</header>
+
+<h2>SUMMARY</h2>
+<p>Software engineer with 4 years building backend services, databases and full-stack applications in C# and .NET, mostly for banks, where systems run unattended, report to regulators and failures are expensive. I build REST APIs, real-time processing services, stored procedures, Windows services and desktop tools, and I own what I ship: analysis, testing through UAT, deployment, production support and root cause analysis.</p>
+
+<h2>TECHNICAL SKILLS</h2>
+<div class="skills">
+<p><b>Languages:</b> C#, Java, TypeScript, JavaScript, Go, T-SQL</p>
+<p><b>Backend:</b> .NET 10 / 8, .NET Framework, ASP.NET Core (MVC, Web API, minimal APIs), Entity Framework Core, SignalR, TPL Dataflow, Spring Boot, REST APIs, microservices</p>
+<p><b>Frontend:</b> Angular, React, HTML, CSS, three.js, Leaflet, WPF, Windows Forms</p>
+<p><b>Databases:</b> SQL Server, PostgreSQL / PostGIS, MongoDB, stored procedures, SQL jobs, query optimisation, Flyway</p>
+<p><b>Practices:</b> Clean Architecture, JWT authentication, role-based access control, secrets handling (DPAPI, Windows Credential Manager), audit and structured logging (Serilog), automated testing (xUnit, Playwright), CI/CD with GitHub Actions, Git, IIS, Docker and Docker Compose (learning Kubernetes)</p>
+<p><b>Domains:</b> Payments and core banking (ISO 20022, SWIFT, SEPA, RTGS, ACH, instant payments), regulatory reporting, ERP, POS and retail, real estate, business intelligence</p>
+</div>
+
+<h2>PROFESSIONAL EXPERIENCE</h2>
+<div class="entry">
+  <div class="row"><b>Software Developer, Best Vision Solutions &amp; Services</b><span class="r">May 2026 - Present</span></div>
+  <div class="sub">Prishtina, Kosovo - BEST core banking, e-banking and payment systems for banks</div>
+  <ul>
+    <li>Develop and maintain applications and databases across the BEST core banking platform, e-banking and supporting services for client banks.</li>
+    <li>Own the database side of the bank-side integration with RLLB (Regjistri i Llogarive Bankare), the Central Bank of Kosovo's national bank account register: analysed every point of the 2026 amendments and built the stored procedure that reports accounts in the new format, taken through UAT to production.</li>
+    <li>Built a separate stored procedure for mass reporting of accounts to RLLB, and the stored procedures for RLLB Cases, analysing the application code and testing every change for its impact on existing functionality.</li>
+    <li>Reworked the Credential Helper used by the RLLB applications so server credentials are never in plain text in configuration or kept in memory: stored in Windows Credential Manager, encrypted with DPAPI, read as SecureString and wired into the shared connection library.</li>
+    <li>Analysed the KIPS upgrade, the modernisation of Kosovo's national payment system (ACH and RTGS ISO 20022 message formats, TIPS interface, participant connectivity and alerts) and its impact on the core banking platform, and analysed the TIPS clone.</li>
+    <li>Test and validate end-to-end workflows with banks before go-live, give technical support to client banks, and analyse failures reported from production.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><b>Software Developer and Product Specialist, ASEE by Asseco</b><span class="r">Nov 2024 - May 2026</span></div>
+  <div class="sub">Fushe Kosove, Kosovo - core banking, payments and card systems</div>
+  <ul>
+    <li>Built the real-time monitoring service for Kosovo's TIPS instant payments scheme: it detected outgoing transactions, forwarded them to the national gateway inside the mandatory 10-second window, and generated the ISO 20022 pacs.002, pacs.004 and pacs.009 messages for each outcome.</li>
+    <li>Developed and extended features across national payment systems, e-banking, mobile banking, card management and retail banking products delivered to 5 banks in Kosovo.</li>
+    <li>Rewrote slow SQL Server queries and stored procedures on transaction-processing paths, cutting processing times and raising throughput during daily peaks.</li>
+    <li>Built and deployed integrations across IIS-hosted APIs, Windows services and desktop applications, automating financial operations that had been manual.</li>
+    <li>Implemented audit logging required for regulatory compliance, and handled production support and root cause analysis for live banking systems.</li>
+    <li>Worked directly with banks as product specialist: turned their requirements into specifications the team could build, and explained back what the system could and could not do.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><b>Software Developer, KuBIT Solutions</b><span class="r">Oct 2022 - Nov 2024</span></div>
+  <div class="sub">Prishtina, Kosovo - ERP, POS and business intelligence</div>
+  <ul>
+    <li>Developed and maintained an ERP and POS suite used by 50+ business clients, covering the full operating cycle from administration and inventory to point of sale.</li>
+    <li>Wrote and maintained SQL Server jobs and stored procedures that controlled pricing, stock levels and inventory movements across client installations.</li>
+    <li>Reduced system latency by 25% in legacy ERP and POS systems by profiling and rewriting the queries and procedures on the hottest paths.</li>
+    <li>Built a business intelligence platform in React on an ASP.NET Core backend, with interactive dashboards that replaced a manual, day-late reporting cycle.</li>
+    <li>Rebuilt an email delivery API with asynchronous processing, retries, SMTP failover and rate limiting, cutting failed deliveries by 40%.</li>
+  </ul>
+</div>
+
+<h2>PROJECTS</h2>
+<div class="entry">
+  <div class="row"><b>Email Dispatcher API</b><span class="r">.NET 8, TPL Dataflow, SQL Server, MailKit, IIS</span></div>
+  <ul>
+    <li>Email orchestration service processing 500+ messages per minute at 99.98% reliability on TPL Dataflow pipelines; cut delivery failures by 82% by adding address validation and reusing SMTP connections rather than adding retries.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><b>File Intake API</b><span class="r">.NET 8, Entity Framework Core, SQL Server, JWT, Serilog</span></div>
+  <ul>
+    <li>Secure REST API that lets merchants submit financial files into the local banking sector, built with Clean Architecture.</li>
+    <li>Implemented JWT authentication, role-based access control and full audit logging to meet banking regulation; owned IIS deployment and production configuration.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><b>Swift Client Register and Swift Watcher</b><span class="r">.NET Framework, WPF, Windows Forms, RDLC, AES</span></div>
+  <ul>
+    <li>Client onboarding and administration system for a bank: onboarding flows, bank-specific fee configuration, user and permission management, and audit trails with parent-child tracking of SWIFT confirmations.</li>
+    <li>Windows service that parsed SWIFT acknowledgement files, calculated per-bank fees and generated RDLC reports, with AES-encrypted configuration and a WPF settings tool for support staff.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><b>DUO PRIME (client project, live)</b><span class="r">ASP.NET Core 10, EF Core, PostgreSQL, Angular, three.js, Docker</span></div>
+  <ul>
+    <li>Real estate website for a property company in Kosovo, live at <a href="https://duoprime-shpk.com">duoprime-shpk.com</a>: map search, a fair price check against similar listings in the same neighbourhood, enquiries by WhatsApp, phone or form, and an admin panel for listings, photos and video.</li>
+    <li>Reads the architect's floor plan (image or PDF), detects walls, doors, windows, scale and rooms, and turns it into a furnished three.js dollhouse and walk-through; runs with Docker Compose and Caddy on one server.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><b>uniTreg (personal project)</b><span class="r">ASP.NET Core 10, EF Core, PostgreSQL/PostGIS, SignalR, Angular</span></div>
+  <ul>
+    <li>Classifieds marketplace for Kosovo covering property, stays, cars, rentals, goods, jobs and services, with map search on PostGIS and Leaflet, a UI in Albanian, English and German, and PWA install with notifications.</li>
+    <li>JWT with rotating refresh tokens, live chat over SignalR, offers, bookings, seller reviews, Stripe payments for boosts and an admin review queue; 224 integration tests run against a real PostGIS database, backed by Playwright end-to-end suites on desktop and phone.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><b>BankFlow (personal project)</b><span class="r">Java 21, Spring Boot, Angular, PostgreSQL, MongoDB</span></div>
+  <ul>
+    <li>Core banking application: three microservices behind an Angular front end, secured with JWT and role-based access control, with a double-entry ledger, suspense accounts, pessimistic locking, four-eyes approval and end-of-day balancing that must net to zero. <a href="https://github.com/blendbuzuku/bankflow">github.com/blendbuzuku/bankflow</a></li>
+    <li>Generates and XSD-validates ISO 20022 messages (pacs.008, pacs.002, pacs.004, camt.056, camt.053) against Kosovo's national payment schemes.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><b>payments-polyglot (personal project)</b><span class="r">C#, C++, Go, GitHub Actions</span></div>
+  <ul>
+    <li>The same clearing-file processor implemented in C#, C++ and Go, with CI building each one and verifying byte-identical output, plus a C ABI called from .NET through P/Invoke. <a href="https://github.com/blendbuzuku/payments-polyglot">github.com/blendbuzuku/payments-polyglot</a></li>
+  </ul>
+</div>
+
+<h2>EDUCATION</h2>
+<p><b>B.Sc. Computer Science and Engineering (in progress), UBT College, Prishtina</b></p>
+
+<h2>LANGUAGES</h2>
+<p>Albanian (native), English (fluent), German (beginner, learning)</p>
+</body>
+</html>
