@@ -23,14 +23,14 @@ const mono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Blend Buzuku — Application Developer",
+    default: "Blend Buzuku — Software Engineer | Backend & Full-Stack Development",
     template: "%s · Blend Buzuku",
   },
   description:
-    "Application developer in Kosovo with 4+ years across backend, frontend and data — ERP, BI, POS and banking software, with .NET, Java, React and Angular.",
+    "Software engineer in Kosovo with 4+ years across backend, frontend and data — banking, payments, ERP, BI and POS software, with .NET, Java, React and Angular.",
   keywords: [
     "Blend Buzuku",
-    "application developer",
+    "software engineer",
     "software developer",
     "full-stack",
     ".NET",
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Blend Buzuku" }],
   openGraph: {
-    title: "Blend Buzuku — Application Developer",
+    title: "Blend Buzuku — Software Engineer | Backend & Full-Stack Development",
     description:
       "4+ years across backend, frontend and data — ERP, BI, POS and banking software.",
     type: "website",
