@@ -12,7 +12,7 @@ export default function Learning() {
     <section id="learning" className="mx-auto max-w-5xl px-6 py-16 md:py-20">
       <SectionHeading eyebrow="Currently learning" title={topic} intro={intro} />
 
-      <ul className="grid gap-3 sm:grid-cols-2">
+      <ul className="grid gap-3 sm:grid-cols-3">
         {items.map((item) => (
           <li key={item.name} className="rounded-xl border border-dashed border-line-strong p-5">
             <p className="font-medium text-text">{item.name}</p>

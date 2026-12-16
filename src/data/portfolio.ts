@@ -38,6 +38,10 @@ export const portfolio = {
       items: ["SQL Server", "PostgreSQL", "PostGIS", "MongoDB", "Stored procedures", "Entity Framework"],
     },
     {
+      group: "Deployment",
+      items: ["Docker", "Docker Compose", "Caddy (HTTPS)", "Linux servers", "IIS", "Vercel", "GitHub Actions"],
+    },
+    {
       group: "Security",
       items: ["JWT authentication", "Role-based access", "Audit logging", "DPAPI & Credential Manager"],
     },
@@ -49,14 +53,12 @@ export const portfolio = {
 
   /** New to me and learned hands-on, so it sits apart from the skills above. */
   learning: {
-    topic: "Cloud deployment",
+    topic: "Cloud and Kubernetes",
     intro:
-      "This is new to me, so I'm learning it hands-on with my own projects. DUO PRIME already runs in production with Docker Compose and Caddy; next is deploying BankFlow and this portfolio myself.",
+      "I already ship with containers: DUO PRIME runs in production on Docker Compose with Caddy, and this portfolio deploys from GitHub on every push. Next I'm taking that further, into managed cloud hosting and Kubernetes.",
     items: [
-      { name: "Docker", detail: "Packaging each BankFlow service into a container image." },
-      { name: "Docker Compose", detail: "Starting the services and both databases together with one command." },
-      { name: "CI/CD", detail: "Building and deploying automatically on every push to GitHub." },
-      { name: "Cloud hosting", detail: "Running the apps and a managed database in the cloud, with HTTPS and secrets kept out of the code." },
+      { name: "BankFlow in containers", detail: "Packaging its three services and both databases so the whole bank starts with one command." },
+      { name: "Cloud hosting", detail: "Running the apps and a managed database in the cloud, with secrets kept out of the code." },
       { name: "Kubernetes", detail: "The basics: pods, deployments, services and scaling." },
     ],
   },
