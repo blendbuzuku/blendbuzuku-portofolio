@@ -8,7 +8,7 @@ import { GitHubIcon, LinkedInIcon } from "./icons/Brand";
 const links = [
   { href: "#experience", label: "Experience" },
   { href: "#projects", label: "Projects" },
-  { href: "#side-project", label: "Side project" },
+  { href: "#side-project", label: "Side projects" },
   { href: "#skills", label: "Skills" },
   { href: "#contact", label: "Contact" },
 ];

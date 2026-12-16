@@ -10,7 +10,7 @@ type Shot = { src: string; label: string; caption: string; alt: string };
  * picked from labelled thumbnails underneath and a line saying what each
  * one shows.
  */
-export default function BankflowScreens({ shots, host }: { shots: Shot[]; host: string }) {
+export default function ProjectScreens({ title, shots, host }: { title: string; shots: Shot[]; host: string }) {
   const [index, setIndex] = useState(0);
   const shot = shots[index];
 
@@ -40,7 +40,7 @@ export default function BankflowScreens({ shots, host }: { shots: Shot[]; host: 
 
       <div
         role="tablist"
-        aria-label="BankFlow screenshots"
+        aria-label={`${title} screenshots`}
         className="mt-4 grid grid-cols-3 gap-2.5 sm:grid-cols-5"
       >
         {shots.map((s, i) => (

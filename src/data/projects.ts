@@ -10,10 +10,37 @@ export const BANKFLOW_LIVE_URL = process.env.NEXT_PUBLIC_BANKFLOW_URL?.trim() ||
 export const BANKFLOW_SOURCE_URL =
   process.env.NEXT_PUBLIC_BANKFLOW_SOURCE_URL?.trim() || "https://github.com/blendbuzuku/bankflow";
 
-export const bankflow = {
+export type SideProject = {
+  /** Anchor and key for the project. */
+  id: string;
+  title: string;
+  description: string;
+  /** The running app; the title and an "Open live demo" button point there. */
+  liveUrl: string | null;
+  /** Public source code; leave null for a private repository. */
+  sourceUrl: string | null;
+  /** Shown in the browser frame around the screenshots when there is no live URL. */
+  host: string;
+  stack: string[];
+  /** One line above the architecture drawing. */
+  architectureIntro: string;
+  architecture: {
+    client: { name: string; detail: string };
+    services: { name: string; detail: string }[];
+    stores: { name: string; detail: string }[];
+  };
+  internals: { title: string; body: string; tags?: string[]; tagsLabel?: string }[];
+  screenshots: { src: string; label: string; caption: string; alt: string }[];
+};
+
+export const bankflow: SideProject = {
+  id: "bankflow",
   title: "BankFlow",
   description:
     "A core-banking application I built in my own time: a retail bank that sends and receives payments through Kosovo's national payment system (KIPS), simulated end to end. Customers, tellers, operations staff and administrators each get their own screens.",
+  liveUrl: BANKFLOW_LIVE_URL,
+  sourceUrl: BANKFLOW_SOURCE_URL,
+  host: "bankflow",
   stack: [
     "Java 21",
     "Spring Boot 4",
@@ -26,6 +53,8 @@ export const bankflow = {
     "TypeScript",
     "ISO 20022 XML",
   ],
+
+  architectureIntro: "Three Spring Boot services behind one Angular front end, talking over REST.",
 
   /** How the pieces fit, drawn left to right: the front end, the services, where data lives. */
   architecture: {
@@ -47,6 +76,7 @@ export const bankflow = {
       title: "ISO 20022 messaging",
       body: "Builds and parses the XML behind every payment, status report, return, recall and statement, and validates each message against KIPS's official XSD schemas — going out and coming in.",
       tags: ["pacs.008", "pacs.002", "pacs.004", "camt.056", "camt.029", "camt.053"],
+      tagsLabel: "Message types",
     },
     {
       title: "Double-entry ledger",
@@ -103,6 +133,207 @@ export const bankflow = {
     },
   ],
 };
+
+export const uniTreg: SideProject = {
+  id: "unitreg",
+  title: "uniTreg",
+  description:
+    "A classifieds marketplace for Kosovo where people and businesses buy, sell, rent and book almost anything: homes and holiday stays, cars and rent-a-car, goods new or used, services and jobs. Buyers and sellers chat live, make offers, book dates and review each other once a deal is done, in Albanian, English or German, on a computer or as an app on the phone.",
+  liveUrl: null,
+  sourceUrl: null,
+  host: "unitreg",
+  stack: [
+    "C#",
+    "ASP.NET Core 10",
+    "EF Core 10",
+    "PostgreSQL",
+    "PostGIS",
+    "SignalR",
+    "Angular 22",
+    "TypeScript",
+    "Leaflet",
+    "Stripe",
+    "Playwright",
+  ],
+
+  architectureIntro:
+    "One ASP.NET Core API, grouped by feature, behind one Angular app that also installs on a phone.",
+
+  architecture: {
+    client: { name: "Angular", detail: "Web app and installable phone app" },
+    services: [
+      { name: "REST API", detail: "Ads, search, accounts, payments" },
+      { name: "SignalR hub", detail: "Live chat, seen and typing" },
+      { name: "Background workers", detail: "Expiry, alerts, email and push" },
+    ],
+    stores: [
+      { name: "PostgreSQL + PostGIS", detail: "Ads, chats, deals, map search" },
+      { name: "S3 storage", detail: "Photos, and CVs kept private" },
+    ],
+  },
+
+  internals: [
+    {
+      title: "Categories as data",
+      body: "Every category, its fields and the deals it allows (sale, monthly rent, per night, per day) are defined once. The posting wizard, search filters, result cards and server-side validation are all generated from that, so a new category is a backend-only change. The fields live in a GIN-indexed jsonb column.",
+    },
+    {
+      title: "Search and maps",
+      body: "All 38 municipalities with about 590 neighbourhoods and villages, found as you type with or without ë and ç. Ads carry a PostGIS geography point with a GiST index, so the map does radius and bounding-box search with price pins, and any search can be saved as an email alert.",
+    },
+    {
+      title: "Chat and deals",
+      body: "Live chat over SignalR with seen and typing, photos and quick replies. Offers, booking requests and courier orders arrive in the chat as cards to accept or decline; when a deal is marked done, both sides review each other, the way Vinted does it.",
+    },
+    {
+      title: "Accounts and security",
+      body: "Short-lived JWTs with refresh tokens in an http-only cookie, rotated on every use with reuse detection that revokes the whole family. A security stamp logs out every device at once, with lockout and rate limits on login, phone reveal and messages. Anyone can hibernate or delete their own account.",
+    },
+    {
+      title: "Payments",
+      body: "Ad boosts and monthly business plans, paid by card through Stripe Checkout, confirmed only by its signed webhook, or by bank transfer confirmed in the admin panel. Each payment method is its own provider class, and the ad entity guards its own state changes.",
+      tags: ["Result<T>", "Strategy", "Specification", "Decorator", "Adapter"],
+      tagsLabel: "Patterns",
+    },
+    {
+      title: "Tested end to end",
+      body: "224 integration tests run against a real PostGIS database, and Playwright scripts walk through whole real-life stories in the browser: posting, searching, chatting, booking and paying. Photos are resized into three sizes with their EXIF and GPS data removed.",
+    },
+  ],
+
+  screenshots: [
+    {
+      src: "/projects/universal-market/home.jpg",
+      label: "Home",
+      caption: "One search box for anything, anywhere in Kosovo, with a tile per category.",
+      alt: "uniTreg home page with a search box and category tiles",
+    },
+    {
+      src: "/projects/universal-market/search.jpg",
+      label: "Search",
+      caption: "Filters built from each category's own fields, here make, price and deal type for cars.",
+      alt: "Search results for cars with filters for make and type of ad",
+    },
+    {
+      src: "/projects/universal-market/stay-booking.jpg",
+      label: "Booking",
+      caption: "A stay that takes date requests, with the guests and the total worked out.",
+      alt: "An apartment for nightly stays with check-in and check-out dates",
+    },
+    {
+      src: "/projects/universal-market/offer-chat.jpg",
+      label: "Offers in chat",
+      caption: "An accepted offer in the live chat, ready to be marked as sold so both can review.",
+      alt: "A chat where the seller accepted an offer of 153 euros",
+    },
+    {
+      src: "/projects/universal-market/business-page.jpg",
+      label: "Business page",
+      caption: "Businesses get their own public page with all their ads and reviews.",
+      alt: "A real estate agency's page listing its houses, flats and land",
+    },
+  ],
+};
+
+export const duoPrime: SideProject = {
+  id: "duo-prime",
+  title: "DUO PRIME",
+  description:
+    "A real estate website I built for DUO PRIME SH.P.K., a property company in Kosovo, now live. Visitors search homes, flats and land on a map, check whether a price is fair and walk through a home in 3D, then contact the owner by WhatsApp, phone or a form, all without an account. The owner runs everything from an admin panel.",
+  liveUrl: "https://duoprime-shpk.com",
+  sourceUrl: null,
+  host: "duoprime-shpk.com",
+  stack: [
+    "C#",
+    "ASP.NET Core 10",
+    "EF Core 10",
+    "PostgreSQL",
+    "Angular 22",
+    "TypeScript",
+    "three.js",
+    "Leaflet",
+    "Docker",
+    "Caddy",
+  ],
+
+  architectureIntro:
+    "One ASP.NET Core minimal API and an Angular site, run with Docker on a single server.",
+
+  architecture: {
+    client: { name: "Angular", detail: "Public site (SQ / EN) and admin panel" },
+    services: [
+      { name: "Public API", detail: "Search, listings, enquiries" },
+      { name: "Admin API", detail: "Listings, media, floor plans (JWT)" },
+    ],
+    stores: [
+      { name: "PostgreSQL", detail: "Listings and enquiries" },
+      { name: "Upload storage", detail: "Photos, videos and plans" },
+    ],
+  },
+
+  internals: [
+    {
+      title: "From a floor plan to 3D",
+      body: "The owner uploads the architect's plan as an image or PDF. My own detector finds the walls from pairs of parallel lines, doors from the gaps between them, windows, the scale and the rooms, and furnishes each room to suit it. After a quick review, visitors get a three.js dollhouse and a walk-through with a guided tour, measurements and a choice of colours.",
+    },
+    {
+      title: "Fair price check",
+      body: "Every listing's price per m² is compared with similar active listings in the same neighbourhood, or the city when there are too few, and shown on a scale from below to above market. No verdict is given on fewer than three comparables.",
+    },
+    {
+      title: "Map search",
+      body: "Search sits side by side with a Leaflet map: price pins, search this area, and pins already viewed set apart. Land is measured in ari with a price per ar, and every one of Kosovo's 38 municipalities can be picked.",
+    },
+    {
+      title: "Enquiries without accounts",
+      body: "Visitors save homes in their own browser and ask through WhatsApp with a pre-filled message, a call or a form. Enquiries land in the admin inbox and by email, protected by a honeypot field and rate limits.",
+    },
+    {
+      title: "Admin panel",
+      body: "Listings in Albanian and English with a location picked on a map, drag-and-drop photos with a chosen cover, video uploads up to 500 MB, and statuses from draft to sold. Lowering a price marks the listing as a price drop by itself.",
+    },
+    {
+      title: "Running it",
+      body: "Docker Compose on one Ubuntu server, with Caddy for automatic HTTPS, database migrations applied on start, and scripts for updates and backups.",
+    },
+  ],
+
+  screenshots: [
+    {
+      src: "/projects/duo-prime/home.jpg",
+      label: "Home",
+      caption: "One simple search: buy or rent, where, what type and up to what price.",
+      alt: "DUO PRIME home page with a search for homes, flats or land",
+    },
+    {
+      src: "/projects/duo-prime/map-search.jpg",
+      label: "Map search",
+      caption: "Results next to a map of Kosovo with a price pin for every listing.",
+      alt: "Search results beside a dark map with price pins",
+    },
+    {
+      src: "/projects/duo-prime/fair-price.jpg",
+      label: "Fair price",
+      caption: "How the price per m² compares with similar homes nearby, and the monthly payment.",
+      alt: "A fair price scale and a mortgage calculator on a listing",
+    },
+    {
+      src: "/projects/duo-prime/3d-view.jpg",
+      label: "3D view",
+      caption: "The apartment built in 3D from its floor plan, furnished room by room.",
+      alt: "A furnished 3D dollhouse of a two-bedroom apartment",
+    },
+    {
+      src: "/projects/duo-prime/plan-editor.jpg",
+      label: "Plan editor",
+      caption: "The admin tool that reads the architect's plan and lets the owner correct it.",
+      alt: "The admin floor plan editor with walls, doors, windows and rooms traced",
+    },
+  ],
+};
+
+/** The side projects, in the order they are shown. */
+export const sideProjects: SideProject[] = [bankflow, uniTreg, duoPrime];
 
 /** Work projects, each with the company it was built at. */
 export const projects = [
